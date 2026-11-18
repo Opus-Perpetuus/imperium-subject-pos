@@ -13,7 +13,8 @@ export const SUBJECT = define_subject({
   name: "POS",
   version: pkg.version,
   image: `ghcr.io/opus-perpetuus/subject-pos:${pkg.version}`,
-  compat: { nox: ">=0.5.0", kit: "^0.5.0" },
+  compat: { nox: ">=13.83.0", kit: "^13.0.0" },
+  requires: { core: "13.83.0", front: "13.83.0" },
   // 2: columnas pago/crédito/descuento en pos_tickets. El kit las agrega con ADD COLUMN IF NOT EXISTS.
   schema_version: 2,
   dependsOn: ["subject-almacen", "subject-rh"],
