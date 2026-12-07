@@ -1,0 +1,9 @@
+{
+  "feature": "pos",
+  "action": "Launch con bun run local del commit 081175d contra el núcleo del stack de pruebas (127.0.0.1:3191) en :3211; Doctor (GET /health y /manifest de la app); Drive de las filas de solo lectura del mapa de features/pos.md; Cleanup con SIGTERM a dev-local",
+  "result": "Doctor pasa (health ok/ready, technicalId subject-pos). subject-pos.estacion GET /pos vía núcleo /api/m (sesión interna semilla): HTTP 200 (sin sesión HTTP 401). Pasa.",
+  "artifacts": [
+    "evidence/pos/doctor.json",
+    "evidence/pos/estacion.json"
+  ]
+}
