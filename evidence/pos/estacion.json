@@ -1,0 +1,19 @@
+{
+  "id": "subject-pos.estacion",
+  "ruta": "GET /pos",
+  "esperado": "HTTP 200",
+  "muta": "no",
+  "via": "núcleo /api/m (sesión interna semilla)",
+  "status": 200,
+  "ms": 10,
+  "body": {
+    "data": [],
+    "total_elementos": 0,
+    "message": "Ruta encontrada",
+    "fv_denied": [
+      "custom_data",
+      "payload"
+    ]
+  },
+  "sin_sesion_status": 401
+}
