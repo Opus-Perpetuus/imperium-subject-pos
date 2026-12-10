@@ -76,6 +76,18 @@ export const pos_session_pages: KirletPageDecl[] = [
               { name: "on_use", component: "input-checkbox", label: "En uso" },
             ],
           },
+          headerActions: {
+            detail: [
+              {
+                id: "corte",
+                anchor: "pos-sesion-corte",
+                label: "Ver corte",
+                variant: "secondary",
+                invoke: { method: "POST", action: `${API}/pos-session/:id/corte` },
+                refresh: "record",
+              },
+            ],
+          },
         },
       }),
   },

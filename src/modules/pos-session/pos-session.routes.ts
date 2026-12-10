@@ -1,4 +1,11 @@
-import { define_crud, define_module } from "@opus-perpetuus/imperium-core-kit";
+import {
+  define_crud,
+  define_module,
+  define_routes,
+  KirletHttpError,
+  type KirletCtx,
+} from "@opus-perpetuus/imperium-core-kit";
+import { corte_mensaje, summarize_corte } from "./pos-session.corte.ts";
 import { pos_session_pages } from "./pos-session.pages.ts";
 import { pos_session_tables } from "./pos-session.tables.ts";
 
@@ -10,7 +17,17 @@ export const pos_session_module = define_module({
     read: "Ver Sesiones POS",
     write: "Editar Sesiones POS",
   },
-  routes: define_crud({
+  routes: [
+    ...define_routes({
+      "GET /pos-session/:id/corte": async (ctx) => ({ data: await corte_de(ctx) }),
+      // Botón «Ver corte» del detalle: los botones del lanzador mandan POST y
+      // muestran `mensaje`. No escribe nada.
+      "POST /pos-session/:id/corte": async (ctx) => {
+        const corte = await corte_de(ctx);
+        return { data: corte, mensaje: corte_mensaje(corte) };
+      },
+    }),
+    ...define_crud({
     resource: "pos-session",
     table: "pos_session",
     soft_delete: true,
@@ -43,6 +60,7 @@ export const pos_session_module = define_module({
     },
     options_map: { value: "id", label: "name" },
   }),
+  ],
   tables: pos_session_tables,
   pages: pos_session_pages,
   menu: [
@@ -84,3 +102,13 @@ export const pos_session_module = define_module({
     }
     ],
 });
+
+async function corte_de(ctx: KirletCtx) {
+  const session = await ctx.data.findOne("pos_session", { id: ctx.params.id });
+  if (!session) throw new KirletHttpError(404, "not_found", "Sesión POS");
+  const tickets = await ctx.data.findMany("pos_tickets", {
+    where: { pos_session: ctx.params.id },
+    limit: 10_000,
+  });
+  return summarize_corte(session, tickets);
+}

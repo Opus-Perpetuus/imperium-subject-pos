@@ -32,8 +32,9 @@ function read_amount(value: unknown, label: string): number | undefined {
   return round_money(n);
 }
 
+/** `total` del formulario; si no viene, `subtotal` (lo que manda la caja y suma el corte). */
 function read_total(row: DomainRow): number | undefined {
-  return read_amount(row.total, "el total");
+  return read_amount(row.total, "el total") ?? read_amount(row.subtotal, "el subtotal");
 }
 
 /** Acepta arreglo o el JSON en texto que manda el formulario. */

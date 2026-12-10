@@ -128,4 +128,17 @@ describe("normalize_payments", () => {
     expect(row.change).toBe(10);
     expect(row.name).toBe("T-1");
   });
+
+  test("la caja manda subtotal: una transferencia no pide total aparte", () => {
+    const row = normalize_payments({
+      subtotal: 400,
+      payments: [{ method: "transferencia", amount: 400, reference: "SPEI-1" }],
+    });
+    expect(row.payment_method).toBe("transferencia");
+    expect(row.transfer_amount).toBe(400);
+    expect(row.change).toBe(0);
+    expect(() =>
+      normalize_payments({ subtotal: 100, payments: [{ method: "transferencia", amount: 150 }] }),
+    ).toThrow(KirletHttpError);
+  });
 });
