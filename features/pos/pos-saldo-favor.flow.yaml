@@ -15,8 +15,8 @@ pasos:
   texto: '{{venta.folio}}'
 - {accion: tecla, tecla: Enter}
 - accion: clic
-  ancla: pos-devolucion-saldo-favor
-  respaldo: {rol: checkbox, nombre: Reembolsar como saldo a favor del cliente}
+  ancla: pos-devolucion-forma-reembolso
+  respaldo: {rol: radio, nombre: Saldo a favor del cliente}
 - accion: clic
   ancla: pos-devolucion-confirmar
   respaldo: {rol: button, nombre: Registrar}

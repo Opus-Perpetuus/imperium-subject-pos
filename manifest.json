@@ -252,7 +252,8 @@
   },
   "dependsOn": [
     "subject-almacen",
-    "subject-rh"
+    "subject-rh",
+    "subject-configuracion"
   ],
   "requires": {
     "core": "13.83.0",

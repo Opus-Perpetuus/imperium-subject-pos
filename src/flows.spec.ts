@@ -32,7 +32,7 @@ const CORE_ANCHORS = new Set<string>([
   "pos-catalogo-producto", "pos-cierre-caja", "pos-cierre-concluir", "pos-cobrar",
   "pos-cotizacion-folio", "pos-cotizacion-guardar", "pos-cotizaciones", "pos-credito-abono-confirmar",
   "pos-credito-abono-importe", "pos-credito-clientes", "pos-devolucion",
-  "pos-devolucion-confirmar", "pos-devolucion-inventario", "pos-devolucion-saldo-favor",
+  "pos-devolucion-confirmar", "pos-devolucion-inventario", "pos-devolucion-forma-reembolso",
   "pos-devolucion-todo", "pos-entrada-efectivo", "pos-entrada-efectivo-confirmar",
   "pos-escaner", "pos-formas-de-pago", "pos-linea-cantidad", "pos-live-catalog",
   "pos-menu-caja", "pos-modo-trabajo", "pos-pago-efectivo", "pos-pago-finalizar",
