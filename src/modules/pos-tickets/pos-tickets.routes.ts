@@ -205,6 +205,9 @@ export const pos_tickets_module = define_module({
           price_origin: { type: "string", search: true },
           withdrawal_amount: { type: "number" },
           withdrawal_reason: { type: "string", search: true },
+          // Entrada de efectivo (ENTRADA_EFECTIVO): columnas propias para que el corte las sume.
+          cash_in_amount: { type: "number" },
+          cash_in_reason: { type: "string", search: true },
           // Firma manuscrita (data URL): el kit ya la niega por nombre (signature, core 90aa24af3); secret explícito por si cambia el nombre.
           withdrawal_signature: { type: "string", search: true, secret: true },
           payment_method: { type: "string", search: true },

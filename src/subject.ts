@@ -17,7 +17,11 @@ export const SUBJECT = define_subject({
   requires: { core: "13.83.0", front: "13.83.0" },
   // 2: columnas pago/crédito/descuento en pos_tickets. El kit las agrega con ADD COLUMN IF NOT EXISTS.
   schema_version: 2,
-  dependsOn: ["subject-almacen", "subject-rh"],
+  // Lo que el POS lee de otras apps: productos y existencias (almacén),
+  // cajeros (rh) y sucursales del formulario de sesión (configuración).
+  // Los cobros con tarjeta/devoluciones de la tienda en línea viven en
+  // subject-tienda; el POS no depende de ella ni de subject-pagos.
+  dependsOn: ["subject-almacen", "subject-rh", "subject-configuracion"],
   menu_root: {
     id: "pos.root",
     label: "POS",

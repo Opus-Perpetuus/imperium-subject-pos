@@ -1,0 +1,21 @@
+# Flujo ejecutable (esquema del plan «feature maps ejecutables»). La ficha .md se genera de este archivo.
+feature: pos-admin-corte-sesion
+modulo: pos
+titulo: Ver el corte de una sesión con transferencias, entradas y retiros
+rol: admin
+datos: ['seed:caja-prueba', 'sesión con al menos 1 venta por transferencia con referencia (flujo pos-formas-de-pago)']
+inicio: /internal/pos-session
+pasos:
+- accion: clic
+  ancla: view-list-row
+  respaldo: {rol: row, nombre: '{{sesion.nombre}}'}
+  backend: {api: GET /api/m/subject-pos/pos-session, status: 200}
+- accion: clic
+  ancla: pos-sesion-corte
+  respaldo: {rol: button, nombre: Ver corte}
+  explica: Fondo, ventas por forma de pago y efectivo esperado; las transferencias no entran a la caja
+  backend: {api: 'POST /api/m/subject-pos/pos-session/{{sesion.id}}/corte', status: 2xx}
+  espera: {toast: efectivo esperado en caja}
+  captura: corte
+variantes: [teclado, movil-360, sin-conexion, sin-permiso]
+notas: ['GET /api/m/subject-pos/pos-session/{id}/corte trae el detalle (transferencias con referencia para cuadrar con el banco). El corte de la estación (/internal/pos) es del núcleo.']
