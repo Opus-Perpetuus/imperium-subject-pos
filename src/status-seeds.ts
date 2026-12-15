@@ -21,20 +21,20 @@ function seed(model_id: string, module_name: string, field_name: string, options
 
 export const STATUS_OPTION_SEEDS: StatusOptionSeed[] = [
   seed("PosSession", "pos-session", "status", [
-    { value: "abierta", label: "Abierta", type: "warning", color: "#ffc107", icon: "fas fa-cash-register" },
-    { value: "cerrada", label: "Cerrada", type: "neutral", color: "#6c757d", icon: "fas fa-lock" },
-    { value: "cancelada", label: "Cancelada", type: "danger", color: "#dc3545", icon: "fas fa-ban" },
+    { value: "abierta", label: "Abierta", type: "warning", color: "#ffc107", icon: "cash-register" },
+    { value: "cerrada", label: "Cerrada", type: "neutral", color: "#6c757d", icon: "lock" },
+    { value: "cancelada", label: "Cancelada", type: "danger", color: "#dc3545", icon: "ban" },
   ]),
   seed("PosTickets", "pos-tickets", "state", [
-    { value: "borrador", label: "Borrador", type: "warning", color: "#f59f00", icon: "fas fa-file-alt" },
-    { value: "confirmado", label: "Confirmado", type: "info", color: "#0d6efd", icon: "fas fa-check-circle" },
-    { value: "facturado", label: "Facturado", type: "success", color: "#198754", icon: "fas fa-file-invoice-dollar" },
-    { value: "cancelado", label: "Cancelado", type: "danger", color: "#dc3545", icon: "fas fa-ban" },
+    { value: "borrador", label: "Borrador", type: "warning", color: "#f59f00", icon: "file-earmark-text" },
+    { value: "confirmado", label: "Confirmado", type: "info", color: "#0d6efd", icon: "check-circle" },
+    { value: "facturado", label: "Facturado", type: "success", color: "#198754", icon: "receipt-cutoff" },
+    { value: "cancelado", label: "Cancelado", type: "danger", color: "#dc3545", icon: "ban" },
   ]),
   seed("PosOrder", "pos-order", "state", [
-    { value: "BORRADOR", label: "Borrador", type: "warning", color: "#ffc107", icon: "fas fa-file-alt" },
-    { value: "CONFIRMADO", label: "Confirmado", type: "info", color: "#0dcaf0", icon: "fas fa-check-circle" },
-    { value: "HECHO", label: "Hecho", type: "success", color: "#198754", icon: "fas fa-check-double" },
-    { value: "CANCELADO", label: "Cancelado", type: "danger", color: "#dc3545", icon: "fas fa-ban" },
+    { value: "BORRADOR", label: "Borrador", type: "warning", color: "#ffc107", icon: "file-earmark-text" },
+    { value: "CONFIRMADO", label: "Confirmado", type: "info", color: "#0dcaf0", icon: "check-circle" },
+    { value: "HECHO", label: "Hecho", type: "success", color: "#198754", icon: "check-all" },
+    { value: "CANCELADO", label: "Cancelado", type: "danger", color: "#dc3545", icon: "ban" },
   ]),
 ];

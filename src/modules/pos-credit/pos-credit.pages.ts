@@ -13,7 +13,7 @@ export const pos_credit_pages: KirletPageDecl[] = [
     leaf: {
       "kind": "crud",
       "appBase": "pos-credit-account",
-      "icon": "fa-hand-holding-usd",
+      "icon": "cash-coin",
       "listHeaders": {
         "es": {
           "name": "Nombre",
