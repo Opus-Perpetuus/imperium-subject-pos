@@ -13,7 +13,7 @@ export const pos_tickets_pages: KirletPageDecl[] = [
     leaf: {
       "kind": "crud",
       "appBase": "pos-tickets",
-      "icon": "fa-ticket",
+      "icon": "ticket-perforated",
       "listHeaders": {
         "es": {
           "name": "Nombre",

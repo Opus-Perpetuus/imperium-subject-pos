@@ -13,7 +13,7 @@ export const pos_order_pages: KirletPageDecl[] = [
     leaf: {
       "kind": "crud",
       "appBase": "pos-order",
-      "icon": "fa-basket-shopping",
+      "icon": "basket",
       "listHeaders": {
         "es": {
           "reference": "Referencia",

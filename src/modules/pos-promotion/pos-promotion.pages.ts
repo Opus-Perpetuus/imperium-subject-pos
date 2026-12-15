@@ -13,7 +13,7 @@ export const pos_promotion_pages: KirletPageDecl[] = [
     leaf: {
       "kind": "crud",
       "appBase": "pos-promotion",
-      "icon": "fa-tags",
+      "icon": "tags",
       "listHeaders": {
         "es": {
           "name": "Nombre",

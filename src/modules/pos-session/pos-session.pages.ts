@@ -13,7 +13,7 @@ export const pos_session_pages: KirletPageDecl[] = [
     leaf: {
       "kind": "crud",
       "appBase": "pos-session",
-      "icon": "fa-cash-register",
+      "icon": "cash-register",
       "listHeaders": {
         "es": {
           "name": "Nombre",
